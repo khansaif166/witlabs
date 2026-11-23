@@ -1,0 +1,333 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseStudyCard from '../../components/shared/CaseStudyCard.astro';
+import { servicePages } from '../../data/services';
+import { verticals } from '../../data/verticals';
+
+const studies = (await getCollection('case-studies', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+const url = 'https://witlabs.in/case-studies/';
+
+const industryFilters = verticals
+  .map((v) => ({ key: v.key, name: v.label, count: studies.filter((st) => st.data.verticals.includes(v.key)).length }))
+  .filter((f) => f.count > 0);
+
+const serviceFilters = servicePages
+  .map((s) => ({ key: s.key, name: s.name, count: studies.filter((st) => st.data.services.includes(s.key)).length }))
+  .filter((f) => f.count > 0);
+
+// Labels for every category, including empty ones (e.g. a homepage card linking to a vertical we have no project for yet)
+const labels = JSON.stringify({
+  industry: Object.fromEntries(verticals.map((v) => [v.key, v.label])),
+  service: Object.fromEntries(servicePages.map((s) => [s.key, s.name])),
+});
+
+const listSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': `${url}#page`,
+  url,
+  name: 'WitLabs case studies',
+  description: 'Website, SEO and platform projects delivered by WitLabs for businesses in Bengaluru and across India.',
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: studies.map((s, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: `${url}${s.slug}/`,
+      name: s.data.client,
+    })),
+  },
+};
+---
+
+<BaseLayout
+  title="Case Studies: Websites, SEO & Platforms We Built | WitLabs"
+  description="Real WitLabs projects: websites, SEO and platforms for construction, consulting, manufacturing, education and B2B businesses in Bengaluru and across India."
+  canonical={url}
+  keywords={['WitLabs case studies', 'website design portfolio Bangalore', 'web design case study India']}
+  transparentHeader={true}
+  breadcrumbs={[{ name: 'Case Studies', url }]}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(listSchema)} />
+
+  <section class="csi-hero px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-[1240px] reveal">
+      <p class="section-kicker text-green-bright">Our work</p>
+      <h1>Case studies</h1>
+      <p>
+        Real projects for real businesses: what each client needed, what we built, and why. Every site listed here is live, so you can open it and judge for yourself.
+      </p>
+    </div>
+  </section>
+
+  <section class="csi-list px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-[1240px]">
+      <div class="csi-filter-group">
+        <p class="csi-filter-label">By industry</p>
+        <div class="csi-filters" role="group" aria-label="Filter case studies by industry">
+          <button type="button" class="is-active" data-type="all" data-filter="all">All <span>{studies.length}</span></button>
+          {industryFilters.map((f) => (
+            <button type="button" data-type="industry" data-filter={f.key}>{f.name} <span>{f.count}</span></button>
+          ))}
+        </div>
+      </div>
+      <div class="csi-filter-group">
+        <p class="csi-filter-label">By service</p>
+        <div class="csi-filters" role="group" aria-label="Filter case studies by service">
+          {serviceFilters.map((f) => (
+            <button type="button" data-type="service" data-filter={f.key}>{f.name} <span>{f.count}</span></button>
+          ))}
+        </div>
+      </div>
+
+      <p class="csi-status" id="csi-status" aria-live="polite">Showing all {studies.length} projects</p>
+
+      <div class="csi-empty" id="csi-empty" hidden>
+        <strong id="csi-empty-title">No projects in this category yet</strong>
+        <p>We are working on projects in this space. Browse our other work, or tell us about your business and we will show you how we would approach it.</p>
+        <div class="csi-empty__actions">
+          <button type="button" class="premium-button premium-button-primary" data-reset>See all projects</button>
+          <a class="csi-empty__link" href="/contact/">Talk to us →</a>
+        </div>
+      </div>
+
+      <div class="csi-grid" id="csi-grid">
+        {studies.map((study) => (
+          <div class="csi-item" data-services={study.data.services.join(' ')} data-industry={study.data.verticals.join(' ')}>
+            <CaseStudyCard study={study} headingLevel="h2" />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="csi-cta px-4 py-16 text-white sm:px-6 lg:px-8">
+    <div class="mx-auto flex max-w-[1240px] flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      <div>
+        <p class="section-kicker text-white/62">Your project next?</p>
+        <h2>Tell us what you want to build. We will reply within 2 working hours.</h2>
+      </div>
+      <a class="premium-button premium-button-light shrink-0" href="/contact/">Start a project</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline define:vars={{ labels }}>
+  (() => {
+    const names = JSON.parse(labels);
+    const buttons = [...document.querySelectorAll('.csi-filters button')];
+    const items = [...document.querySelectorAll('.csi-item')];
+    const status = document.getElementById('csi-status');
+    const empty = document.getElementById('csi-empty');
+    const emptyTitle = document.getElementById('csi-empty-title');
+    const attr = { industry: 'data-industry', service: 'data-services' };
+
+    const apply = (type, key, updateUrl) => {
+      const isAll = type === 'all' || !names[type] || !names[type][key];
+      let shown = 0;
+      items.forEach((item) => {
+        const show = isAll || (item.getAttribute(attr[type]) || '').split(' ').includes(key);
+        item.hidden = !show;
+        if (show) shown += 1;
+      });
+      buttons.forEach((b) => {
+        const active = isAll ? b.dataset.type === 'all' : b.dataset.type === type && b.dataset.filter === key;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      const label = isAll ? '' : names[type][key];
+      status.textContent = isAll
+        ? `Showing all ${shown} projects`
+        : `Showing ${shown} ${shown === 1 ? 'project' : 'projects'} in ${label}`;
+      empty.hidden = shown > 0;
+      if (shown === 0) emptyTitle.textContent = `No ${label.toLowerCase()} case studies yet`;
+      if (updateUrl) {
+        const url = new URL(window.location.href);
+        url.searchParams.delete('industry');
+        url.searchParams.delete('service');
+        if (!isAll) url.searchParams.set(type, key);
+        window.history.replaceState(null, '', url);
+      }
+    };
+
+    buttons.forEach((btn) => btn.addEventListener('click', () => apply(btn.dataset.type, btn.dataset.filter, true)));
+    document.querySelector('[data-reset]')?.addEventListener('click', () => apply('all', 'all', true));
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('industry')) apply('industry', params.get('industry'), false);
+    else if (params.get('service')) apply('service', params.get('service'), false);
+  })();
+</script>
+
+<style>
+  .csi-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-top: calc(var(--nav-height) + clamp(42px, 7vw, 86px));
+    padding-bottom: clamp(48px, 6vw, 80px);
+    background: #050505;
+    color: #FFFFFF;
+  }
+
+  .csi-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(74, 222, 128, 0.18), transparent 32%),
+      linear-gradient(180deg, #050505, #0d100e);
+  }
+
+  .csi-hero h1 {
+    margin-top: 14px;
+    font-size: clamp(2.5rem, 5vw, 4.4rem);
+    font-weight: 700;
+    line-height: 1.04;
+  }
+
+  .csi-hero p:last-child {
+    margin-top: 18px;
+    max-width: 640px;
+    color: rgba(255, 255, 255, 0.66);
+    font-size: clamp(1rem, 1.25vw, 1.15rem);
+    line-height: 1.75;
+  }
+
+  .csi-list {
+    padding-top: 40px;
+    padding-bottom: clamp(56px, 7vw, 96px);
+    background: #F8F4EC;
+  }
+
+  .csi-filter-group + .csi-filter-group {
+    margin-top: 14px;
+  }
+
+  .csi-filter-label {
+    margin-bottom: 8px;
+    color: #78716C;
+    font-family: "DM Mono", monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .csi-status {
+    margin-top: 22px;
+    color: #57534E;
+    font-size: 0.92rem;
+  }
+
+  .csi-empty {
+    margin-top: 18px;
+    border: 1px dashed rgba(45, 106, 79, 0.4);
+    border-radius: 8px;
+    background: #FFFFFF;
+    padding: 28px;
+    color: #1C1917;
+  }
+
+  .csi-empty[hidden] {
+    display: none;
+  }
+
+  .csi-empty strong {
+    font-size: 1.25rem;
+  }
+
+  .csi-empty p {
+    margin-top: 8px;
+    max-width: 620px;
+    color: #57534E;
+    line-height: 1.65;
+  }
+
+  .csi-empty__actions {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .csi-empty__link {
+    color: #2D6A4F;
+    font-weight: 700;
+  }
+
+  .csi-item[hidden] {
+    display: none;
+  }
+
+  .csi-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .csi-filters button {
+    border: 1px solid rgba(45, 106, 79, 0.22);
+    border-radius: 8px;
+    background: #FFFFFF;
+    padding: 9px 14px;
+    color: #2D6A4F;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: background 0.2s var(--ease-standard), color 0.2s var(--ease-standard);
+  }
+
+  .csi-filters button span {
+    margin-left: 4px;
+    opacity: 0.6;
+  }
+
+  .csi-filters button.is-active,
+  .csi-filters button:hover {
+    background: #2D6A4F;
+    color: #FFFFFF;
+  }
+
+  .csi-grid {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 28px;
+    display: grid;
+    gap: 18px;
+  }
+
+  .csi-item {
+    display: flex;
+    min-width: 0;
+  }
+
+  .csi-item > :global(*) {
+    width: 100%;
+  }
+
+  .csi-cta {
+    background: #2D6A4F;
+  }
+
+  .csi-cta h2 {
+    margin-top: 12px;
+    max-width: 680px;
+    font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  @media (min-width: 720px) {
+    .csi-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .csi-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

@@ -2,26 +2,31 @@
 const segments = [
   {
     audience: 'Builders',
+    href: '/case-studies/?industry=builders',
     keyMessage: 'Win Better Enquiries',
     image: '/images/card1.jpg',
   },
   {
     audience: 'Clinics',
+    href: '/case-studies/?industry=clinics',
     keyMessage: 'Build Trust',
     image: '/images/card2.jpg',
   },
   {
     audience: 'Real Estate',
+    href: '/case-studies/?industry=real-estate',
     keyMessage: 'Move Leads Faster',
     image: '/images/card3.jpg',
   },
   {
     audience: 'Manufacturing',
+    href: '/case-studies/?industry=manufacturing',
     keyMessage: 'Earn Serious Buyers',
     image: '/images/card4.jpg',
   },
   {
     audience: 'Coaching',
+    href: '/case-studies/?industry=coaching',
     keyMessage: 'Increase Admissions',
     image: '/images/card5.jpg',
   },
@@ -49,26 +54,28 @@ const spreadDelays = [0, 70, 140, 210, 280];
     <div class="audience-deck-wrap reveal reveal-delay-3 mt-10 lg:mt-12">
       <div class="audience-deck" data-audience-deck>
         {segments.map((segment, index) => (
-          <article
+          <a
+            href={segment.href}
+            aria-label={`See ${segment.audience.toLowerCase()} case studies`}
             class="audience-card"
             data-audience-card
             data-card-label={`${String(index + 1).padStart(2, '0')} / ${segment.audience}`}
             style={`--open-x:${cardPositions[index]}px; --tablet-x:${tabletPositions[index]}px; --closed-x:${closedPositions[index]}px; --card-rotate:${rotations[index]}deg; --card-z:${segments.length - index}; --spread-delay:${spreadDelays[index]}ms; --mobile-index:${index};`}
-            tabindex="0"
           >
             <img src={segment.image} alt="" loading={index < 2 ? 'eager' : 'lazy'} />
             <div class="audience-card__shade"></div>
 
             <div class="audience-card__content">
               <span>{segment.keyMessage}</span>
+              <em class="audience-card__cta">View case studies <b aria-hidden="true">→</b></em>
             </div>
-          </article>
+          </a>
         ))}
       </div>
 
       <div class="audience-deck-status">
         <span class="audience-dot" aria-hidden="true"></span>
-        <span id="audience-card-status">01 / Interior</span>
+        <span id="audience-card-status">01 / Builders</span>
       </div>
     </div>
 
@@ -298,8 +305,44 @@ const spreadDelays = [0, 70, 140, 210, 280];
     position: absolute;
     inset: 0;
     display: flex;
-    align-items: flex-end;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 14px;
     padding: 24px;
+  }
+
+  .audience-card__content .audience-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.28);
+    padding: 7px 13px;
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-style: normal;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    backdrop-filter: blur(6px);
+    transition: background 0.25s ease, border-color 0.25s ease;
+  }
+
+  .audience-card__cta b {
+    font-weight: 600;
+    transition: transform 0.25s ease;
+  }
+
+  .audience-card:hover .audience-card__cta,
+  .audience-card:focus-visible .audience-card__cta {
+    border-color: #4ADE80;
+    background: rgba(45, 106, 79, 0.85);
+  }
+
+  .audience-card:hover .audience-card__cta b,
+  .audience-card:focus-visible .audience-card__cta b {
+    transform: translateX(3px);
   }
 
   .audience-card__content span {

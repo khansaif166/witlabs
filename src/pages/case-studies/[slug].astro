@@ -1,0 +1,530 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseStudyCard from '../../components/shared/CaseStudyCard.astro';
+import { servicePageByKey } from '../../data/services';
+
+export async function getStaticPaths() {
+  const studies = await getCollection('case-studies', ({ data }) => !data.draft);
+  return studies.map((study) => ({ params: { slug: study.slug }, props: { study } }));
+}
+
+const { study } = Astro.props;
+const { Content } = await render(study);
+const d = study.data;
+const url = `https://witlabs.in/case-studies/${study.slug}/`;
+const domain = d.url ? new URL(d.url).hostname.replace(/^www\./, '') : null;
+const services = d.services.map((k) => servicePageByKey[k]).filter(Boolean);
+
+const others = (await getCollection('case-studies', ({ data }) => !data.draft))
+  .filter((s) => s.slug !== study.slug)
+  .sort((a, b) => {
+    const shared = (s: typeof a) => s.data.services.filter((k) => d.services.includes(k)).length;
+    return shared(b) - shared(a) || a.data.order - b.data.order;
+  })
+  .slice(0, 3);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  '@id': `${url}#article`,
+  headline: d.title,
+  description: d.description,
+  datePublished: d.publishDate.toISOString(),
+  dateModified: (d.updatedDate ?? d.publishDate).toISOString(),
+  ...(d.image ? { image: [`https://witlabs.in${d.image}`] } : {}),
+  author: { '@type': 'Organization', name: 'WitLabs', url: 'https://witlabs.in/' },
+  publisher: { '@id': 'https://witlabs.in/#organization' },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+  about: {
+    '@type': 'Organization',
+    name: d.client,
+    ...(d.url ? { url: d.url } : {}),
+  },
+};
+---
+
+<BaseLayout
+  title={d.seoTitle ?? `${d.client} Case Study | WitLabs`}
+  description={d.description}
+  canonical={url}
+  ogImage={d.image}
+  ogImageWidth={d.image ? 1200 : undefined}
+  ogImageHeight={d.image ? 572 : undefined}
+  ogType="article"
+  publishDate={d.publishDate.toISOString()}
+  modifiedDate={(d.updatedDate ?? d.publishDate).toISOString()}
+  transparentHeader={true}
+  breadcrumbs={[
+    { name: 'Case Studies', url: 'https://witlabs.in/case-studies/' },
+    { name: d.client, url },
+  ]}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <section class="cs-hero px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-[1240px]">
+      <nav class="cs-crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span><a href="/case-studies/">Case studies</a><span aria-hidden="true">/</span><span>{d.client}</span>
+      </nav>
+      <div class="cs-hero__copy reveal">
+        <p class="section-kicker text-green-bright">{d.projectType}</p>
+        <h1>{d.title}</h1>
+        <p>{d.summary}</p>
+      </div>
+      <dl class="cs-meta reveal reveal-delay-1">
+        <div><dt>Client</dt><dd>{d.client}</dd></div>
+        <div><dt>Industry</dt><dd>{d.industry}</dd></div>
+        <div><dt>Location</dt><dd>{d.location}</dd></div>
+        <div>
+          <dt>Services</dt>
+          <dd>
+            {services.map((s, i) => (
+              <>{i > 0 && ', '}<a href={`/services/${s.slug}/`}>{s.name}</a></>
+            ))}
+          </dd>
+        </div>
+      </dl>
+      {d.image && (
+        <figure class="cs-shot reveal reveal-delay-2">
+          <div class="cs-shot__bar" aria-hidden="true"><i></i><i></i><i></i>{domain && <span>{domain}</span>}</div>
+          <img src={d.image} alt={`${d.client} website homepage designed by WitLabs`} width="1200" height="572" fetchpriority="high" />
+        </figure>
+      )}
+    </div>
+  </section>
+
+  {d.results.length > 0 && (
+    <section class="cs-results px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-[1240px]">
+        <p class="section-kicker text-green">Results</p>
+        <dl>
+          {d.results.map((r) => (
+            <div><dd>{r.value}</dd><dt>{r.label}</dt></div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  )}
+
+  <section class="cs-body px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-[1.25fr_0.75fr]">
+      <div>
+        <div class="cs-prose">
+          <Content />
+        </div>
+
+        <h2>The challenge</h2>
+        <p class="cs-text">{d.challenge}</p>
+
+        <h2>What we did</h2>
+        <ul class="cs-steps">
+          {d.approach.map((item) => <li>{item}</li>)}
+        </ul>
+
+        {d.testimonial && (
+          <blockquote class="cs-quote">
+            <p>“{d.testimonial.quote}”</p>
+            <footer>{d.testimonial.author}</footer>
+          </blockquote>
+        )}
+      </div>
+
+      <aside class="cs-aside">
+        <div class="cs-box">
+          <p class="cs-box__label">Project scope</p>
+          <ul>
+            {d.scope.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        {d.url && (
+          <a class="cs-box cs-box--link" href={d.url} target="_blank" rel="noopener">
+            <p class="cs-box__label">Live website</p>
+            <strong>{domain} ↗</strong>
+            <span>Open it on your phone and see it for yourself.</span>
+          </a>
+        )}
+        <div class="cs-box cs-box--green">
+          <p class="cs-box__label">Need something similar?</p>
+          <strong>Let's talk about your project.</strong>
+          <a class="premium-button premium-button-light mt-4 w-full" href="/contact/">Get a free quote</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {others.length > 0 && (
+    <section class="cs-more px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-[1240px]">
+        <div class="cs-more__head">
+          <h2>More case studies</h2>
+          <a href="/case-studies/">View all <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="cs-more__grid">
+          {others.map((s) => <CaseStudyCard study={s} />)}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .cs-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-top: calc(var(--nav-height) + clamp(36px, 6vw, 72px));
+    padding-bottom: clamp(48px, 6vw, 80px);
+    background: #050505;
+    color: #FFFFFF;
+  }
+
+  .cs-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(circle at 80% 18%, rgba(74, 222, 128, 0.16), transparent 30%),
+      linear-gradient(180deg, #050505, #0d100e 70%, #F8F4EC 100%);
+  }
+
+  .cs-crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.82rem;
+  }
+
+  .cs-crumbs a:hover {
+    color: #FFFFFF;
+  }
+
+  .cs-hero__copy {
+    margin-top: 28px;
+    max-width: 900px;
+  }
+
+  .cs-hero h1 {
+    margin-top: 14px;
+    font-size: clamp(2rem, 3.8vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  .cs-hero__copy > p:last-child {
+    margin-top: 18px;
+    max-width: 700px;
+    color: rgba(255, 255, 255, 0.68);
+    font-size: clamp(1rem, 1.25vw, 1.15rem);
+    line-height: 1.7;
+  }
+
+  .cs-meta {
+    margin-top: 32px;
+    display: grid;
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .cs-meta div {
+    background: #0b0d0c;
+    padding: 14px 18px;
+  }
+
+  .cs-meta dt {
+    color: rgba(255, 255, 255, 0.5);
+    font-family: "DM Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .cs-meta dd {
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  .cs-meta a {
+    color: #4ADE80;
+  }
+
+  .cs-shot {
+    margin-top: 36px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    background: #111;
+    box-shadow: 0 40px 120px rgba(0, 0, 0, 0.45);
+  }
+
+  .cs-shot__bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    background: #1a1a1a;
+  }
+
+  .cs-shot__bar i {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .cs-shot__bar span {
+    margin-left: 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 3px 12px;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.75rem;
+  }
+
+  .cs-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .cs-results {
+    padding-top: 48px;
+    padding-bottom: 8px;
+    background: #F8F4EC;
+  }
+
+  .cs-results dl {
+    margin-top: 16px;
+    display: grid;
+    gap: 14px;
+  }
+
+  .cs-results div {
+    border: 1px solid rgba(45, 106, 79, 0.2);
+    border-radius: 8px;
+    background: #FFFFFF;
+    padding: 20px;
+  }
+
+  .cs-results dd {
+    color: #2D6A4F;
+    font-size: 2.2rem;
+    font-weight: 700;
+  }
+
+  .cs-results dt {
+    margin-top: 4px;
+    color: #57534E;
+  }
+
+  .cs-body {
+    padding-top: clamp(48px, 6vw, 80px);
+    padding-bottom: clamp(56px, 7vw, 96px);
+    background: #F8F4EC;
+    color: #1C1917;
+  }
+
+  .cs-body h2 {
+    margin-top: 40px;
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    font-weight: 700;
+  }
+
+  .cs-prose :global(p) {
+    margin-top: 14px;
+    color: #44403C;
+    font-size: 1.05rem;
+    line-height: 1.75;
+  }
+
+  .cs-prose :global(p:first-child) {
+    margin-top: 0;
+  }
+
+  .cs-text {
+    margin-top: 14px;
+    color: #44403C;
+    font-size: 1.02rem;
+    line-height: 1.75;
+  }
+
+  .cs-steps {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 16px;
+    display: grid;
+    gap: 12px;
+  }
+
+  .cs-steps li {
+    position: relative;
+    border: 1px solid rgba(45, 106, 79, 0.16);
+    border-radius: 8px;
+    background: #FFFFFF;
+    padding: 16px 18px 16px 48px;
+    color: #44403C;
+    line-height: 1.6;
+  }
+
+  .cs-steps li::before {
+    content: '✓';
+    position: absolute;
+    left: 18px;
+    top: 16px;
+    color: #2D6A4F;
+    font-weight: 700;
+  }
+
+  .cs-quote {
+    margin-top: 40px;
+    border-left: 3px solid #2D6A4F;
+    padding: 6px 0 6px 22px;
+  }
+
+  .cs-quote p {
+    font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .cs-quote footer {
+    margin-top: 10px;
+    color: #78716C;
+    font-size: 0.9rem;
+  }
+
+  .cs-aside {
+    display: grid;
+    align-content: start;
+    gap: 14px;
+  }
+
+  @media (min-width: 1024px) {
+    .cs-aside {
+      position: sticky;
+      top: calc(var(--nav-height) + 24px);
+    }
+  }
+
+  .cs-box {
+    display: block;
+    border: 1px solid rgba(45, 106, 79, 0.18);
+    border-radius: 8px;
+    background: #FFFFFF;
+    padding: 20px;
+  }
+
+  .cs-box__label {
+    color: #2D6A4F;
+    font-family: "DM Mono", monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .cs-box ul {
+    margin-top: 12px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .cs-box li {
+    position: relative;
+    padding-left: 18px;
+    color: #44403C;
+    font-size: 0.93rem;
+  }
+
+  .cs-box li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #2D6A4F;
+  }
+
+  .cs-box strong {
+    margin-top: 8px;
+    display: block;
+    font-size: 1.1rem;
+  }
+
+  .cs-box span {
+    margin-top: 4px;
+    display: block;
+    color: #78716C;
+    font-size: 0.88rem;
+  }
+
+  .cs-box--link {
+    transition: border-color 0.25s var(--ease-standard), transform 0.25s var(--ease-standard);
+  }
+
+  .cs-box--link:hover {
+    border-color: #2D6A4F;
+    transform: translateY(-2px);
+  }
+
+  .cs-box--green {
+    border-color: transparent;
+    background: #2D6A4F;
+    color: #FFFFFF;
+  }
+
+  .cs-box--green .cs-box__label {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .cs-more {
+    padding-top: clamp(48px, 6vw, 80px);
+    padding-bottom: clamp(56px, 7vw, 96px);
+    background: #FFFFFF;
+  }
+
+  .cs-more__head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .cs-more__head h2 {
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    font-weight: 700;
+  }
+
+  .cs-more__head a {
+    color: #2D6A4F;
+    font-weight: 700;
+  }
+
+  .cs-more__grid {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 24px;
+    display: grid;
+    gap: 18px;
+  }
+
+  @media (min-width: 720px) {
+    .cs-meta {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .cs-results dl {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    .cs-more__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

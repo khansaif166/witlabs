@@ -208,7 +208,7 @@ The goal is simple: the buyer should be able to understand the project and conta
 
 ## How WitLabs Supports Real Estate Agents and Developers
 
-WitLabs builds professional websites for companies that want stronger branding, better online visibility, and more qualified business inquiries. Our [website and digital marketing services](/services/) are built around the same idea: a website should generate real business, not just look good.
+WitLabs builds professional websites for companies that want stronger branding, better online visibility, and more qualified business inquiries. Our [website design](/services/website-design-bangalore/) and [digital marketing services](/services/digital-marketing-agency-bangalore/) are built around the same idea: a website should generate real business, not just look good. For a real example, see how we built a [transparent turnkey construction website for Wasat Constructions](/case-studies/wasat-constructions/) in Bangalore.
 
 You can also explore a few relevant [website and product examples in our Digitized with WitLabs showcase](/#digitized-with-witlabs) to see how focused digital experiences can support stronger business outcomes.
 

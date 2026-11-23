@@ -4,30 +4,48 @@ import { pageSEO } from '../lib/seo';
 
 const services = [
   {
-    id: 'website-systems',
-    label: 'Website Systems',
+    id: 'website-design',
+    label: 'Website Design',
     number: '01',
+    href: '/services/website-design-bangalore/',
     summary: 'Conversion-first websites and landing pages for service businesses, local brands, and growing teams that need a clearer buyer journey.',
-    includes: ['Offer positioning and page strategy before design', 'Mobile-first UI built around trust and action', 'Fast Astro builds with SEO-ready foundations', 'Contact forms, WhatsApp, analytics, and clear CTA architecture'],
+    includes: ['Offer positioning and page strategy before design', 'Mobile-first UI built around trust and action', 'Fast builds with SEO-ready foundations', 'Contact forms, WhatsApp, analytics, and clear CTA architecture'],
   },
   {
     id: 'seo',
-    label: 'SEO & Content Growth',
+    label: 'SEO & Local SEO',
     number: '02',
-    summary: 'Search foundations, local visibility, and sector-specific content built around how your buyers actually search.',
+    href: '/services/seo-company-bangalore/',
+    summary: 'Search foundations, Google Maps visibility, and sector-specific content built around how your buyers actually search.',
     includes: ['Technical audit with priority fixes', 'Keyword research around service and comparison intent', 'Optimized titles, service pages, and internal links', 'Google Business Profile, local SEO, and insight content planning'],
+  },
+  {
+    id: 'digital-marketing',
+    label: 'Digital Marketing',
+    number: '03',
+    href: '/services/digital-marketing-agency-bangalore/',
+    summary: 'Google Ads and Meta Ads campaigns tied to landing pages, tracking, and WhatsApp follow-up, so ad spend turns into enquiries.',
+    includes: ['Audience and keyword research before spend', 'Google Search, Meta and retargeting campaigns', 'Landing page review and conversion tracking', 'WhatsApp lead routing and monthly reporting'],
+  },
+  {
+    id: 'app-development',
+    label: 'LMS & App Development',
+    number: '04',
+    href: '/services/lms-app-development/',
+    summary: 'Learning platforms, marketplaces, CRMs, booking systems, and online stores scoped clearly and priced upfront.',
+    includes: ['LMS for coaching institutes and education brands', 'Marketplaces and B2B directories', 'CRM, lead pipelines, and booking systems', 'E-commerce with order dashboards'],
   },
   {
     id: 'lead-systems',
     label: 'Lead Capture & Follow-up Systems',
-    number: '03',
+    number: '05',
     summary: 'The layer between traffic and sales: enquiry capture, routing, WhatsApp flow, and a better handoff after the click.',
     includes: ['Shorter forms and cleaner enquiry paths', 'WhatsApp, callbacks, and follow-up journey planning', 'Landing page structure aligned with intent', 'Lead routing logic and practical response system suggestions'],
   },
   {
     id: 'automation',
     label: 'Automation & Internal Tools',
-    number: '04',
+    number: '06',
     summary: 'Lean internal systems for reporting, operations, dashboards, and repetitive workflows that do not need enterprise bloat.',
     includes: ['Workflow mapping to find manual bottlenecks', 'CRM, forms, sheets, and tool integrations', 'Dashboards for tracking tasks, leads, and reporting', 'Automation support for sales, service, and internal operations'],
   },
@@ -48,7 +66,7 @@ const serviceListSchema = {
       description: service.summary,
       provider: { '@id': 'https://witlabs.in/#business' },
       areaServed: { '@type': 'Country', name: 'India' },
-      url: `https://witlabs.in/services/#${service.id}`,
+      url: service.href ? `https://witlabs.in${service.href}` : `https://witlabs.in/services/#${service.id}`,
     },
   })),
 };
@@ -72,13 +90,13 @@ const serviceListSchema = {
         </p>
         <div class="services-hero__actions">
           <a class="premium-button premium-button-light" href="/contact/">Start a Project</a>
-          <a class="services-hero__link" href="#website-systems">Explore services <span aria-hidden="true">→</span></a>
+          <a class="services-hero__link" href="#website-design">Explore services <span aria-hidden="true">→</span></a>
         </div>
       </div>
 
       <div class="services-hero__stage reveal reveal-delay-2" aria-label="WitLabs service areas">
-        {services.map((service, index) => (
-          <a class:list={['services-hero-card', index === 0 && 'services-hero-card--main']} href={`#${service.id}`}>
+        {services.slice(0, 4).map((service, index) => (
+          <a class:list={['services-hero-card', index === 0 && 'services-hero-card--main']} href={service.href ?? `#${service.id}`}>
             <span>{service.number}</span>
             <strong>{service.label}</strong>
             <small>{service.summary}</small>
@@ -112,6 +130,9 @@ const serviceListSchema = {
               </li>
             ))}
           </ul>
+          {service.href && (
+            <a class="service-detail-card__more" href={service.href}>Explore {service.label} <span aria-hidden="true">→</span></a>
+          )}
         </article>
       ))}
     </div>
@@ -374,6 +395,20 @@ const serviceListSchema = {
     font-size: 12px;
     font-style: normal;
     line-height: 1;
+  }
+
+  .service-detail-card__more {
+    position: relative;
+    margin-top: 24px;
+    display: inline-flex;
+    gap: 6px;
+    color: #2D6A4F;
+    font-weight: 700;
+  }
+
+  .service-detail-card__more:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   .services-cta {

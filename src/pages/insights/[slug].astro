@@ -71,6 +71,10 @@ const articleSchema = {
   noindex={false}
   transparentHeader={true}
   articleSchema={articleSchema}
+  breadcrumbs={[
+    { name: 'Insights', url: 'https://witlabs.in/insights/' },
+    { name: post.data.title, url: canonicalUrl },
+  ]}
 >
   {faqSchema && (
     <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />

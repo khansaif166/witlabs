@@ -135,18 +135,18 @@ This matters most for clinics, coaching institutes and other businesses that get
 
 ## How WitLabs approaches website design in Bangalore
 
-WitLabs is a [website design company in Bangalore](/) that builds websites to bring enquiries, not just to look good. Every site starts with one question: where should your next customer come from, and what should they do when they land?
+WitLabs is a [website design company in Bangalore](/services/website-design-bangalore/) that builds websites to bring enquiries, not just to look good. Every site starts with one question: where should your next customer come from, and what should they do when they land?
 
 We are based in Bengaluru and take on projects across the city, including Whitefield, Koramangala, HSR Layout, Indiranagar, Jayanagar and Electronic City. We meet clients at their office or on Google Meet, whichever suits them. You can read more [about WitLabs](/about/) and how we work.
 
-A few examples from our work in Bangalore:
+A few examples from [our work](/case-studies/) in and around Bangalore:
 
-- **[Wasat Constructions](https://www.wasatconstructions.com/)**, a turnkey construction company: a website with clear per-sq-ft cost breakdowns and a WhatsApp enquiry flow, so buyers can see pricing and contact the team in one step.
-- **Kota Experts**, an education brand: a redesigned website and Google presence setup, after which student enquiries improved.
+- **[Wasat Constructions](https://www.wasatconstructions.com/)**, a turnkey construction company: a website with clear per-sq-ft cost breakdowns and a WhatsApp enquiry flow, so buyers can see pricing and contact the team in one step. [Read the case study](/case-studies/wasat-constructions/).
+- **[Dream NEET Academy](https://dreamneetacademy.com/)**, a NEET coaching institute in Tumkur: a website and learning platform plus Google presence setup, after which student enquiries improved. [Read the case study](/case-studies/dream-neet-academy/).
 
 ![Wasat Constructions website designed by WitLabs, Bangalore, shown on a phone at a construction site](/images/insights/website-design-company-bangalore-wasat-mobile.webp)
 
-Beyond websites, we handle [SEO, digital marketing, app development and AI automation](/services/), so your website, Google listing and lead follow-up work as one system.
+Beyond websites, we handle [SEO](/services/seo-company-bangalore/), [digital marketing](/services/digital-marketing-agency-bangalore/), [app development](/services/lms-app-development/) and AI automation, so your website, Google listing and lead follow-up work as one system.
 
 **Thinking about a new website?** [Talk to us](/contact/) or WhatsApp us on [+91 91572 41575](https://wa.me/919157241575). Send us your current website and your top competitor, and we will show you where you are losing enquiries. Free, no obligation.
 

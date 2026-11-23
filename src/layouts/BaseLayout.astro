@@ -21,6 +21,8 @@ interface Props {
   keywords?: string[];
   transparentHeader?: boolean;
   articleSchema?: Record<string, unknown>;
+  /** Optional proper names for the breadcrumb trail (Home is added automatically). */
+  breadcrumbs?: Array<{ name: string; url: string }>;
 }
 
 const {
@@ -38,11 +40,14 @@ const {
   keywords = [],
   transparentHeader = true,
   articleSchema,
+  breadcrumbs,
 } = Astro.props;
 
 const siteUrl = 'https://witlabs.in';
 const pathSegments = Astro.url.pathname.split('/').filter(Boolean);
-const breadcrumbItems = [
+const breadcrumbItems = breadcrumbs
+  ? [{ name: 'Home', url: `${siteUrl}/` }, ...breadcrumbs]
+  : [
   { name: 'Home', url: `${siteUrl}/` },
   ...pathSegments.map((segment, index) => ({
     name: segment
@@ -51,7 +56,7 @@ const breadcrumbItems = [
       .join(' '),
     url: `${siteUrl}/${pathSegments.slice(0, index + 1).join('/')}/`,
   })),
-];
+  ];
 ---
 
 <!DOCTYPE html>

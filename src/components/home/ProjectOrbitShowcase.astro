@@ -1,4 +1,15 @@
 ---
+// Projects with a case study open it; others (e.g. WitLabs itself) open the live site.
+const caseStudySlugs: Record<string, string> = {
+  'Impact Packaging Solutions': 'impact-packaging-solutions',
+  'The Daffodil Group': 'the-daffodil-group',
+  'Dream NEET Academy': 'dream-neet-academy',
+  'Aswad Global': 'aswad-global',
+  'Wasat Constructions': 'wasat-constructions',
+  'Brand Eagle Consulting': 'brand-eagle-consulting',
+  'Sustainly Green': 'sustainly-green',
+};
+
 const projects = [
   {
     title: 'Impact Packaging Solutions',
@@ -141,10 +152,9 @@ const projects = [
       {projects.map((project, index) => (
         <a
           class={`showcase-card showcase-card--${project.theme} group ${index >= 6 ? 'is-hidden' : ''}`}
-          href={project.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`View ${project.title} project`}
+          href={caseStudySlugs[project.title] ? `/case-studies/${caseStudySlugs[project.title]}/` : project.url}
+          {...(caseStudySlugs[project.title] ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+          aria-label={caseStudySlugs[project.title] ? `Read the ${project.title.replace(/^The /, "")} case study` : `View ${project.title} website`}
           data-hidden={index >= 6 ? 'true' : 'false'}
         >
           {/* Browser Window Header */}
@@ -208,6 +218,7 @@ const projects = [
       >
         View More Projects
       </button>
+      <a class="showcase-toggle__button showcase-toggle__link" href="/case-studies/">All case studies →</a>
     </div>
   </div>
 </section>
@@ -493,6 +504,8 @@ const projects = [
 
   .showcase-toggle {
     display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
     justify-content: center;
     margin-top: 2rem;
   }
