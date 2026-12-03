@@ -34,7 +34,7 @@ These services usually include:
 
 - [Website development](/services/website-design-bangalore/)
 - [Search engine optimization](/services/seo-company-bangalore/)
-- Google Business Profile optimization
+- [Google Business Profile optimization](/insights/how-to-rank-on-google-maps-bangalore/)
 - Social media marketing
 - [Google Ads and Meta Ads](/services/digital-marketing-agency-bangalore/)
 - Blog writing

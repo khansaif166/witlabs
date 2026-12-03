@@ -65,7 +65,7 @@ A website is not just pages and colours. For a small or growing business, it has
 2. **Fast loading.** A page that takes 8 to 10 seconds to load loses people before they see your offer. Ask for a site that loads in about 3 seconds on mobile data, and test any agency's past work yourself on [Google PageSpeed Insights](https://pagespeed.web.dev/).
 3. **Clear ways to contact you.** A tap-to-call phone number, a WhatsApp button and a short contact form on every page. Not hidden at the bottom of the About page.
 4. **Basic SEO built in.** Proper page titles, meta descriptions, headings, image alt text and a sitemap, as described in [Google's SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide). Without this, Google does not know what your pages are about.
-5. **Google Business Profile setup.** For local businesses in Bangalore, your [Google Business Profile](https://www.google.com/business/) often brings more calls than your website. The two should work together.
+5. **Google Business Profile setup.** For local businesses in Bangalore, your [Google Business Profile](https://www.google.com/business/) often brings more calls than your website. The two should work together. Our guide on [how to rank on Google Maps in Bangalore](/insights/how-to-rank-on-google-maps-bangalore/) covers the setup step by step.
 6. **You own everything.** The domain should be registered in your name, and you should get the login details. If the agency disappears, your website should not.
 
 If you are a small business deciding what to spend on first, our guide to [digital marketing services for small business](/insights/digital-marketing-services-for-small-business/) explains how the website, Google listing and marketing fit together.

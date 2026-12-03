@@ -125,7 +125,7 @@ A strong Google profile can build trust even before the client visits your websi
 
 ![Interior design brand visibility across search, social media, ads, and incoming enquiry channels.](/images/insights/interior-designers-digital-marketing-2.jpg)
 
-You can also strengthen this setup by following Google's own guidance for [Google Business Profile basics](https://support.google.com/business/answer/2911778?hl=en).
+You can also strengthen this setup by following Google's own guidance for [Google Business Profile basics](https://support.google.com/business/answer/2911778?hl=en). For a step-by-step local checklist, read our guide on [how to rank on Google Maps in Bangalore](/insights/how-to-rank-on-google-maps-bangalore/).
 
 ## Use Social Media to Show Your Work Better
 

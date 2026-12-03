@@ -158,6 +158,7 @@ export const servicePages: ServicePage[] = [
       { q: 'How much does SEO cost in Bangalore?', a: 'Our Google setup is ₹4,999 one-time and monthly SEO starts at ₹5,999. Larger campaigns are quoted by scope.' },
     ],
     relatedInsights: [
+      { title: 'How to rank on Google Maps in Bangalore', href: '/insights/how-to-rank-on-google-maps-bangalore/' },
       { title: 'How to choose a website design company in Bangalore', href: '/insights/website-design-company-bangalore-guide/' },
       { title: 'Digital marketing services for small business', href: '/insights/digital-marketing-services-for-small-business/' },
       { title: 'Digital marketing for interior designers', href: '/insights/best-digital-marketing-agency-in-india-for-interior-designers/' },
