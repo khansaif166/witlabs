@@ -11,6 +11,7 @@ export const verticals = [
   { key: 'consulting', label: 'Consulting' },
   { key: 'corporate', label: 'Corporate Groups' },
   { key: 'b2b-platforms', label: 'B2B Platforms' },
+  { key: 'retail', label: 'Retail & Food Stores' },
 ] as const;
 
 export type VerticalKey = (typeof verticals)[number]['key'];
