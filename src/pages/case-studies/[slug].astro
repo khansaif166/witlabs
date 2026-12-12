@@ -70,12 +70,23 @@ const schema = {
       <div class="cs-hero__copy reveal">
         <p class="section-kicker text-green-bright">{d.projectType}</p>
         <h1>{d.title}</h1>
-        <p>{d.summary}</p>
+        <p class="cs-hero__summary">{d.summary}</p>
+        {d.url && (
+          <div class="cs-hero__actions">
+            <a class="cs-visit" href={d.url} target="_blank" rel="noopener">
+              <span class="cs-visit__label">Visit live website</span>
+              <span class="cs-visit__domain">{domain}</span>
+              <span class="cs-visit__arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="cs-hero__quote" href="/contact/">Get a similar website →</a>
+          </div>
+        )}
       </div>
       <dl class="cs-meta reveal reveal-delay-1">
         <div><dt>Client</dt><dd>{d.client}</dd></div>
         <div><dt>Industry</dt><dd>{d.industry}</dd></div>
         <div><dt>Location</dt><dd>{d.location}</dd></div>
+        {d.url && <div><dt>Website</dt><dd><a href={d.url} target="_blank" rel="noopener">{domain} ↗</a></dd></div>}
         <div>
           <dt>Services</dt>
           <dd>
@@ -88,7 +99,14 @@ const schema = {
       {d.image && (
         <figure class="cs-shot reveal reveal-delay-2">
           <div class="cs-shot__bar" aria-hidden="true"><i></i><i></i><i></i>{domain && <span>{domain}</span>}</div>
-          <img src={d.image} alt={`${d.client} website homepage designed by WitLabs`} width="1200" height="572" fetchpriority="high" />
+          {d.url ? (
+            <a class="cs-shot__link" href={d.url} target="_blank" rel="noopener" aria-label={`Visit the ${d.client} website (opens in a new tab)`}>
+              <img src={d.image} alt={`${d.client} website homepage designed by WitLabs`} width="1200" height="572" fetchpriority="high" />
+              <span class="cs-shot__cta" aria-hidden="true">Visit website ↗</span>
+            </a>
+          ) : (
+            <img src={d.image} alt={`${d.client} website homepage designed by WitLabs`} width="1200" height="572" fetchpriority="high" />
+          )}
         </figure>
       )}
     </div>
@@ -140,8 +158,9 @@ const schema = {
         {d.url && (
           <a class="cs-box cs-box--link" href={d.url} target="_blank" rel="noopener">
             <p class="cs-box__label">Live website</p>
-            <strong>{domain} ↗</strong>
+            <strong>{domain}</strong>
             <span>Open it on your phone and see it for yourself.</span>
+            <em class="cs-box__btn">Visit website ↗</em>
           </a>
         )}
         <div class="cs-box cs-box--green">
@@ -214,7 +233,7 @@ const schema = {
     text-wrap: balance;
   }
 
-  .cs-hero__copy > p:last-child {
+  .cs-hero__summary {
     margin-top: 18px;
     max-width: 700px;
     color: rgba(255, 255, 255, 0.68);
@@ -466,12 +485,115 @@ const schema = {
   }
 
   .cs-box--link {
-    transition: border-color 0.25s var(--ease-standard), transform 0.25s var(--ease-standard);
+    border: 2px solid #2D6A4F;
+    background: #F0FAF3;
+    transition: box-shadow 0.25s var(--ease-standard), transform 0.25s var(--ease-standard);
+  }
+
+  .cs-box--link strong {
+    color: #1C1917;
+    overflow-wrap: anywhere;
   }
 
   .cs-box--link:hover {
-    border-color: #2D6A4F;
+    box-shadow: 0 14px 30px -16px rgba(45, 106, 79, 0.55);
     transform: translateY(-2px);
+  }
+
+  .cs-box__btn {
+    margin-top: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 999px;
+    background: #2D6A4F;
+    padding: 9px 16px;
+    color: #FFFFFF;
+    font-size: 0.88rem;
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  .cs-hero__actions {
+    margin-top: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 22px;
+  }
+
+  .cs-visit {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 100%;
+    border-radius: 999px;
+    background: #4ADE80;
+    padding: 13px 22px;
+    color: #052e16;
+    font-weight: 700;
+    box-shadow: 0 12px 34px -12px rgba(74, 222, 128, 0.7);
+    transition: transform 0.25s var(--ease-standard), background 0.25s var(--ease-standard);
+  }
+
+  .cs-visit:hover {
+    background: #86EFAC;
+    transform: translateY(-2px);
+  }
+
+  .cs-visit__domain {
+    min-width: 0;
+    overflow: hidden;
+    border-left: 1px solid rgba(5, 46, 22, 0.25);
+    padding-left: 10px;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .cs-visit__arrow {
+    font-size: 1.1rem;
+    transition: transform 0.25s var(--ease-standard);
+  }
+
+  .cs-visit:hover .cs-visit__arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .cs-hero__quote {
+    color: rgba(255, 255, 255, 0.78);
+    font-weight: 600;
+  }
+
+  .cs-hero__quote:hover {
+    color: #FFFFFF;
+  }
+
+  .cs-shot__link {
+    position: relative;
+    display: block;
+  }
+
+  .cs-shot__cta {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    border-radius: 999px;
+    background: rgba(5, 5, 5, 0.82);
+    padding: 8px 14px;
+    color: #FFFFFF;
+    font-size: 0.85rem;
+    font-weight: 600;
+    backdrop-filter: blur(6px);
+    transition: background 0.25s var(--ease-standard);
+  }
+
+  .cs-shot__link:hover .cs-shot__cta {
+    background: #2D6A4F;
+  }
+
+  .cs-meta dd a:hover {
+    text-decoration: underline;
   }
 
   .cs-box--green {
@@ -516,7 +638,7 @@ const schema = {
 
   @media (min-width: 720px) {
     .cs-meta {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
     }
 
     .cs-results dl {

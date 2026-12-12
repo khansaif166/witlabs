@@ -172,6 +172,73 @@ const getHeroPosition = (index: number) => {
       }, AUTO_ADVANCE_MS + 1200);
     };
 
+    // Swipe (touch) and drag (mouse): the cards follow the finger, then snap
+    const track = document.querySelector('[data-hero-carousel]');
+    const SNAP_PX = 50;
+    let startX = null;
+    let startY = 0;
+    let dx = 0;
+    let dragging = false;
+    let moved = false;
+    let pointerId = null;
+
+    const setDrag = (px) => track?.style.setProperty('--hero-drag', `${px}px`);
+
+    track?.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      startX = event.clientX;
+      startY = event.clientY;
+      dx = 0;
+      dragging = false;
+      moved = false;
+      pointerId = event.pointerId;
+      window.clearInterval(autoplay);
+      if (event.pointerType === 'mouse') event.preventDefault(); // no image ghost-drag
+    });
+
+    track?.addEventListener('pointermove', (event) => {
+      if (startX === null || event.pointerId !== pointerId) return;
+      const x = event.clientX - startX;
+      const y = event.clientY - startY;
+      if (!dragging) {
+        if (Math.abs(x) < 6 || Math.abs(x) < Math.abs(y)) return;
+        dragging = true;
+        moved = true;
+        track.classList.add('is-dragging', 'is-touched');
+        try { track.setPointerCapture(pointerId); } catch {}
+      }
+      dx = x;
+      setDrag(dx);
+    });
+
+    const endPointer = () => {
+      if (startX === null) return;
+      startX = null;
+      pointerId = null;
+      if (dragging) {
+        dragging = false;
+        track.classList.remove('is-dragging');
+        if (Math.abs(dx) > SNAP_PX) setActive(active + (dx < 0 ? 1 : -1));
+        setDrag(0);
+      }
+      restartAutoplay();
+    };
+    track?.addEventListener('pointerup', endPointer);
+    track?.addEventListener('pointercancel', endPointer);
+    // Only a capture lost by the track itself ends the drag (a card handing it over is fine)
+    track?.addEventListener('lostpointercapture', (event) => {
+      if (event.target === track) endPointer();
+    });
+
+    // A drag should not also count as a tap on the card underneath
+    track?.addEventListener('click', (event) => {
+      if (moved) {
+        event.stopPropagation();
+        event.preventDefault();
+        moved = false;
+      }
+    }, true);
+
     cards.forEach((card, index) => {
       card.addEventListener('click', () => {
         if (index === active) return;
@@ -368,7 +435,29 @@ const getHeroPosition = (index: number) => {
     inset: 0;
     left: 50%;
     width: min(1400px, 100vw);
-    transform: translateX(-50%);
+    --hero-drag: 0px;
+    transform: translateX(calc(-50% + var(--hero-drag)));
+    transition: transform 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+    /* allow vertical page scroll, but let us handle horizontal swipes */
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .hero-showcase__track.is-dragging {
+    cursor: grabbing;
+    transition: none;
+  }
+
+  /* Snappier card movement once someone has interacted */
+  .hero-showcase__track.is-touched .hero-preview-card {
+    transition-duration: 0.9s, 0.9s, 0.9s, 0.35s;
+  }
+
+  .hero-preview-card img {
+    -webkit-user-drag: none;
+    pointer-events: none;
   }
 
   .hero-preview-card {
@@ -398,7 +487,7 @@ const getHeroPosition = (index: number) => {
     opacity: 1;
     filter: brightness(1);
     transform: translateX(-50%) translateY(0) rotate(0deg) scale(1);
-    cursor: default;
+    cursor: inherit;
   }
 
   .hero-preview-card:focus-visible {
@@ -478,7 +567,7 @@ const getHeroPosition = (index: number) => {
     z-index: 6;
     display: flex;
     width: min(1280px, calc(100vw - 2rem));
-    align-items: end;
+    align-items: center;
     justify-content: space-between;
     gap: 24px;
     border-top: 0;

@@ -1,16 +1,4 @@
 ---
-// Projects with a case study open it; others (e.g. WitLabs itself) open the live site.
-const caseStudySlugs: Record<string, string> = {
-  'Impact Packaging Solutions': 'impact-packaging-solutions',
-  'The Daffodil Group': 'the-daffodil-group',
-  'Dream NEET Academy': 'dream-neet-academy',
-  'Aswad Global': 'aswad-global',
-  'Wasat Constructions': 'wasat-constructions',
-  'Brand Eagle Consulting': 'brand-eagle-consulting',
-  'D-SMART': 'd-smart',
-  'Sustainly Green': 'sustainly-green',
-};
-
 const projects = [
   {
     title: 'Impact Packaging Solutions',
@@ -168,9 +156,10 @@ const projects = [
       {projects.map((project, index) => (
         <a
           class={`showcase-card showcase-card--${project.theme} group ${index >= 6 ? 'is-hidden' : ''}`}
-          href={caseStudySlugs[project.title] ? `/case-studies/${caseStudySlugs[project.title]}/` : project.url}
-          {...(caseStudySlugs[project.title] ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
-          aria-label={caseStudySlugs[project.title] ? `Read the ${project.title.replace(/^The /, "")} case study` : `View ${project.title} website`}
+          href={project.url}
+          target="_blank"
+          rel="noopener"
+          aria-label={`Visit the ${project.title.replace(/^The /, "")} website (opens in a new tab)`}
           data-hidden={index >= 6 ? 'true' : 'false'}
         >
           {/* Browser Window Header */}

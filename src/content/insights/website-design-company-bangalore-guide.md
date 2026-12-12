@@ -64,7 +64,7 @@ A website is not just pages and colours. For a small or growing business, it has
 1. **Mobile-first design.** Most of your visitors will open your site on a phone, and Google itself [uses the mobile version of your site](https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing) to decide where you rank. If it is slow or hard to tap on mobile, people leave.
 2. **Fast loading.** A page that takes 8 to 10 seconds to load loses people before they see your offer. Ask for a site that loads in about 3 seconds on mobile data, and test any agency's past work yourself on [Google PageSpeed Insights](https://pagespeed.web.dev/).
 3. **Clear ways to contact you.** A tap-to-call phone number, a WhatsApp button and a short contact form on every page. Not hidden at the bottom of the About page.
-4. **Basic SEO built in.** Proper page titles, meta descriptions, headings, image alt text and a sitemap, as described in [Google's SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide). Without this, Google does not know what your pages are about.
+4. **Basic SEO built in.** Proper page titles, meta descriptions, headings, image alt text and a sitemap, as described in [Google's SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide). Without this, Google does not know what your pages are about. If your current site is already live but missing from search, see [why your website is not showing on Google](/insights/website-not-showing-on-google/).
 5. **Google Business Profile setup.** For local businesses in Bangalore, your [Google Business Profile](https://www.google.com/business/) often brings more calls than your website. The two should work together. Our guide on [how to rank on Google Maps in Bangalore](/insights/how-to-rank-on-google-maps-bangalore/) covers the setup step by step.
 6. **You own everything.** The domain should be registered in your name, and you should get the login details. If the agency disappears, your website should not.
 
@@ -178,7 +178,7 @@ Freelancers often charge less but may not offer long-term support. A company usu
 
 ### Will my new website show up on Google?
 
-It can, if basic SEO and your Google Business Profile are set up properly. New websites usually take a few months to rank. No company can guarantee a first-page position.
+It can, if basic SEO and your Google Business Profile are set up properly. New websites usually take a few months to rank. No company can guarantee a first-page position. If your site is not showing at all, our guide on [why a website is not showing on Google](/insights/website-not-showing-on-google/) walks through the fixes.
 
 ### Do I need a website if I already have Instagram or a Google listing?
 

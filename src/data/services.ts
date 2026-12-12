@@ -98,6 +98,7 @@ export const servicePages: ServicePage[] = [
     ],
     relatedInsights: [
       { title: 'How to choose a website design company in Bangalore', href: '/insights/website-design-company-bangalore-guide/' },
+      { title: 'Why is my website not showing on Google?', href: '/insights/website-not-showing-on-google/' },
       { title: 'Web development services for real estate', href: '/insights/web-development-services-for-real-estate/' },
       { title: 'Digital marketing services for small business', href: '/insights/digital-marketing-services-for-small-business/' },
     ],
@@ -159,6 +160,7 @@ export const servicePages: ServicePage[] = [
     ],
     relatedInsights: [
       { title: 'How to rank on Google Maps in Bangalore', href: '/insights/how-to-rank-on-google-maps-bangalore/' },
+      { title: 'Why is my website not showing on Google?', href: '/insights/website-not-showing-on-google/' },
       { title: 'How to choose a website design company in Bangalore', href: '/insights/website-design-company-bangalore-guide/' },
       { title: 'Digital marketing services for small business', href: '/insights/digital-marketing-services-for-small-business/' },
       { title: 'Digital marketing for interior designers', href: '/insights/best-digital-marketing-agency-in-india-for-interior-designers/' },
