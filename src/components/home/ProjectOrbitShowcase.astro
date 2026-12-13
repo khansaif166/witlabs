@@ -76,19 +76,6 @@ const tunnelCards = Array.from({ length: TUNNEL_COLS * TUNNEL_ROWS }, (_, i) => 
       </h2>
     </div>
 
-    <div class="work-dock" data-tunnel-dock>
-      <span class="work-dock__item work-dock__hint" aria-hidden="true">
-        <span class="work-dock__arrows"><i>‹</i><i>›</i></span>
-        Drag to explore
-      </span>
-      <span class="work-dock__sep" aria-hidden="true"></span>
-      <span class="work-dock__item">
-        <span class="work-dock__live" aria-hidden="true"></span>
-        {tunnelSites.length} live websites
-      </span>
-      <span class="work-dock__sep" aria-hidden="true"></span>
-      <a class="work-dock__item work-dock__link" href="/case-studies/">Case studies <span aria-hidden="true">→</span></a>
-    </div>
   </div>
 
 </section>
@@ -195,8 +182,10 @@ const tunnelCards = Array.from({ length: TUNNEL_COLS * TUNNEL_ROWS }, (_, i) => 
   }
 
   @media (max-width: 719px) {
+    /* full screen on phones (svh = the visible height, ignoring the browser toolbar) */
     .work-tunnel {
-      height: clamp(430px, 62vh, 560px);
+      height: 100vh;
+      height: 100svh;
     }
   }
 
@@ -275,138 +264,6 @@ const tunnelCards = Array.from({ length: TUNNEL_COLS * TUNNEL_ROWS }, (_, i) => 
     background-size: 4px 4px;
     mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.95), transparent 88%);
   }
-
-  /* ---------- Bottom dock inside the tunnel ---------- */
-  .work-dock {
-    position: absolute;
-    left: 50%;
-    bottom: clamp(20px, 4vh, 40px);
-    z-index: 3;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    max-width: calc(100% - 32px);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 999px;
-    background: rgba(18, 18, 18, 0.72);
-    padding: 8px 8px 8px 20px;
-    color: rgba(255, 255, 255, 0.78);
-    font-size: 0.86rem;
-    white-space: nowrap;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-    opacity: 0;
-    transform: translate(-50%, 16px);
-    transition: opacity 0.7s var(--ease-standard), transform 0.7s var(--ease-premium);
-    pointer-events: none;
-  }
-
-  .work-tunnel.is-revealed .work-dock {
-    opacity: 1;
-    transform: translate(-50%, 0);
-    pointer-events: auto;
-  }
-
-  .work-dock__item {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .work-dock__sep {
-    width: 1px;
-    height: 16px;
-    background: rgba(255, 255, 255, 0.16);
-  }
-
-  .work-dock__arrows {
-    display: inline-flex;
-    gap: 2px;
-    color: #4ade80;
-    font-size: 1.05rem;
-    font-style: normal;
-    line-height: 1;
-  }
-
-  .work-dock__arrows i {
-    font-style: normal;
-    animation: dockNudgeLeft 1.8s var(--ease-standard) infinite;
-  }
-
-  .work-dock__arrows i + i {
-    animation-name: dockNudgeRight;
-  }
-
-  @keyframes dockNudgeLeft {
-    0%, 100% { transform: translateX(0); }
-    50% { transform: translateX(-3px); }
-  }
-
-  @keyframes dockNudgeRight {
-    0%, 100% { transform: translateX(0); }
-    50% { transform: translateX(3px); }
-  }
-
-  .work-dock__live {
-    width: 8px;
-    height: 8px;
-    border-radius: 999px;
-    background: #4ade80;
-    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6);
-    animation: dockPulse 2s ease-out infinite;
-  }
-
-  @keyframes dockPulse {
-    0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55); }
-    100% { box-shadow: 0 0 0 10px rgba(74, 222, 128, 0); }
-  }
-
-  .work-dock__link {
-    border-radius: 999px;
-    background: #FFFFFF;
-    padding: 8px 16px;
-    color: #0a0a0a;
-    font-weight: 700;
-    transition: background 0.25s var(--ease-standard), transform 0.25s var(--ease-standard);
-  }
-
-  .work-dock__link:hover {
-    background: #4ade80;
-  }
-
-  .work-dock__link span {
-    transition: transform 0.25s var(--ease-standard);
-  }
-
-  .work-dock__link:hover span {
-    transform: translateX(3px);
-  }
-
-  @media (max-width: 560px) {
-    .work-dock {
-      gap: 10px;
-      padding-left: 14px;
-      font-size: 0.78rem;
-    }
-
-    /* on phones keep it short: hide the drag hint text, keep the arrows */
-    .work-dock__hint {
-      font-size: 0;
-      gap: 0;
-    }
-
-    .work-dock__hint .work-dock__arrows {
-      font-size: 1.05rem;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .work-dock__arrows i,
-    .work-dock__live {
-      animation: none;
-    }
-  }
 </style>
 
 <script>
@@ -459,7 +316,6 @@ const tunnelCards = Array.from({ length: TUNNEL_COLS * TUNNEL_ROWS }, (_, i) => 
       const render = () => {
         const height = width * 0.625;
         const progress = revealProgress();
-        tunnel.classList.toggle('is-revealed', progress >= 0.85);
         for (const c of data) {
           const arrive = ease(Math.min(1, Math.max(0, (progress - c.delay) / 0.4)));
           if (arrive <= 0.001) {
