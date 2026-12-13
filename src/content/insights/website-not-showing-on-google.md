@@ -9,6 +9,9 @@ featured: false
 draft: false
 seo_title: Website Not Showing on Google? 9 Reasons + Fixes
 seo_description: Website not showing on Google? Check if it is indexed in 2 minutes, find which of 9 common reasons applies, and fix it with Google Search Console.
+ogImage: /images/insights/website-not-showing-on-google-cover.jpg
+ogImageWidth: 1200
+ogImageHeight: 630
 keywords:
   - why is my website not showing on Google
   - website not showing on Google
@@ -53,6 +56,8 @@ Open Google and type `site:` followed by your domain, with no space. For example
 
 `site:witlabs.in`
 
+![site: search to check if a website is indexed on Google](/images/insights/website-not-showing-on-google-site-check.webp)
+
 [Google's own help page](https://support.google.com/webmasters/answer/7474347) suggests this check: if you see results, your site is in Google's index. What you see tells you which problem you have:
 
 | What you see | What it means | Go to |
@@ -82,6 +87,10 @@ A [noindex tag](https://developers.google.com/search/docs/crawling-indexing/bloc
 [Robots.txt](https://developers.google.com/search/docs/crawling-indexing/robots/intro) is a small file that tells Google which pages it may visit. One wrong line can block your whole site.
 
 **Fix:** Open yourdomain.com/robots.txt. If you see `Disallow: /` under `User-agent: *`, your whole site is blocked. Ask your developer to correct it.
+
+![A robots.txt file that allows Google to crawl the whole website](/images/insights/website-not-showing-on-google-robots-txt.webp)
+
+*A healthy robots.txt, like ours above, says `Allow: /` and points Google to the sitemap.*
 
 ### 4. Google cannot find your pages
 
@@ -131,9 +140,13 @@ Often the site is on Google, just on page 5 instead of page 1. Results can also 
 6. **Request indexing.** If the page is not indexed and nothing is blocking it, click "Request indexing". Do the same for your main service pages.
 7. **Wait, then check again.** Give it at least a week. Then open the [Pages report](https://support.google.com/webmasters/answer/7440203) to see which pages are indexed and which are not.
 
+![A website sitemap ready to submit in Google Search Console](/images/insights/website-not-showing-on-google-sitemap.webp)
+
 ## Website showing on Google but not ranking? What to do next
 
 Being indexed means Google knows your page exists. Ranking means Google thinks it is one of the best answers for a search. These are different problems.
+
+![Website on Google but not ranking: climbing from page 5 to page 1](/images/insights/website-not-showing-on-google-ranking.webp)
 
 - **Search what your customers search.** Your business name will usually show. But do you show for "interior designer in Whitefield" or "dental clinic in Jayanagar"? That is the search that brings new customers.
 - **Give each service its own page.** One page that lists everything ranks for nothing. Google's [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) explains why clear, specific pages help. A page for each main service, with its own title and heading, gives Google something specific to match. Our [services](/services/) are set up this way, one page per service.
