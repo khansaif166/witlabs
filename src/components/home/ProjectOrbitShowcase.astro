@@ -75,17 +75,22 @@ const tunnelCards = Array.from({ length: TUNNEL_COLS * TUNNEL_ROWS }, (_, i) => 
         <span class="work-tunnel__title-brand">WitLabs</span>
       </h2>
     </div>
-  </div>
 
-  <div class="project-showcase__shell">
-    <p class="showcase-intro reveal">
-      Real projects with clearer scope. Not just how they looked, but what the website needed to do better for the buyer journey.
-    </p>
-
-    <div class="showcase-toggle">
-      <a class="showcase-toggle__button showcase-toggle__link" href="/case-studies/">All case studies →</a>
+    <div class="work-dock" data-tunnel-dock>
+      <span class="work-dock__item work-dock__hint" aria-hidden="true">
+        <span class="work-dock__arrows"><i>‹</i><i>›</i></span>
+        Drag to explore
+      </span>
+      <span class="work-dock__sep" aria-hidden="true"></span>
+      <span class="work-dock__item">
+        <span class="work-dock__live" aria-hidden="true"></span>
+        {tunnelSites.length} live websites
+      </span>
+      <span class="work-dock__sep" aria-hidden="true"></span>
+      <a class="work-dock__item work-dock__link" href="/case-studies/">Case studies <span aria-hidden="true">→</span></a>
     </div>
   </div>
+
 </section>
 
 <style>
@@ -271,114 +276,135 @@ const tunnelCards = Array.from({ length: TUNNEL_COLS * TUNNEL_ROWS }, (_, i) => 
     mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.95), transparent 88%);
   }
 
-  .project-showcase__shell {
-    position: relative;
-    z-index: 1;
-    width: min(1280px, calc(100% - 2rem));
-    margin: 0 auto;
-    padding: clamp(1rem, 2vw, 1.5rem) 0 clamp(4rem, 6vw, 5.5rem);
+  /* ---------- Bottom dock inside the tunnel ---------- */
+  .work-dock {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(20px, 4vh, 40px);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: calc(100% - 32px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    background: rgba(18, 18, 18, 0.72);
+    padding: 8px 8px 8px 20px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.86rem;
+    white-space: nowrap;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transform: translate(-50%, 16px);
+    transition: opacity 0.7s var(--ease-standard), transform 0.7s var(--ease-premium);
+    pointer-events: none;
   }
 
-  .showcase-heading {
-    max-width: 860px;
-    margin: 0 auto clamp(2.5rem, 5vw, 3.5rem);
-    text-align: center;
+  .work-tunnel.is-revealed .work-dock {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    pointer-events: auto;
   }
 
-  .showcase-kicker {
+  .work-dock__item {
     display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
-    margin: 0 0 1.1rem;
-    color: rgba(255, 255, 255, 0.6);
-    font-family: "DM Mono", monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
+    gap: 8px;
   }
 
-  .showcase-kicker::before,
-  .showcase-kicker::after {
-    content: '';
-    width: 28px;
-    height: 1px;
-    background: rgba(255, 255, 255, 0.24);
+  .work-dock__sep {
+    width: 1px;
+    height: 16px;
+    background: rgba(255, 255, 255, 0.16);
   }
 
-  .showcase-title {
-    margin: 0;
-    color: #fcfcfb;
-    font-size: clamp(2.4rem, 5.4vw, 4.6rem);
-    line-height: 1.04;
-    letter-spacing: -0.025em;
-    font-weight: 700;
-    text-wrap: balance;
+  .work-dock__arrows {
+    display: inline-flex;
+    gap: 2px;
+    color: #4ade80;
+    font-size: 1.05rem;
+    font-style: normal;
+    line-height: 1;
   }
 
-  .showcase-title span {
-    background: linear-gradient(100deg, #4ade80 0%, #86efac 55%, #d9f99d 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    padding-right: 0.04em; /* keep the last letter from being clipped */
+  .work-dock__arrows i {
+    font-style: normal;
+    animation: dockNudgeLeft 1.8s var(--ease-standard) infinite;
   }
 
-  .showcase-intro {
-    width: min(640px, 100%);
-    margin: 0 auto clamp(2.5rem, 5vw, 3.5rem);
-    text-align: center;
-    color: rgba(255, 255, 255, 0.66);
-    font-size: 1rem;
-    line-height: 1.7;
-    text-wrap: balance;
+  .work-dock__arrows i + i {
+    animation-name: dockNudgeRight;
   }
 
-  .showcase-toggle {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    justify-content: center;
-    margin-top: -1rem;
+  @keyframes dockNudgeLeft {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(-3px); }
   }
 
-  .showcase-toggle__button {
-    appearance: none;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background: rgba(255, 255, 255, 0.02);
-    color: #f5f5f4;
+  @keyframes dockNudgeRight {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(3px); }
+  }
+
+  .work-dock__live {
+    width: 8px;
+    height: 8px;
     border-radius: 999px;
-    padding: 0.9rem 1.55rem;
-    font-size: 0.86rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: background 180ms ease, border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.03);
+    background: #4ade80;
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6);
+    animation: dockPulse 2s ease-out infinite;
   }
 
-  .showcase-toggle__button:hover {
-    background: rgba(255, 255, 255, 0.04);
-    border-color: rgba(255, 255, 255, 0.2);
-    transform: translateY(-1px);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  @keyframes dockPulse {
+    0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55); }
+    100% { box-shadow: 0 0 0 10px rgba(74, 222, 128, 0); }
   }
 
-  .showcase-toggle__button:focus-visible {
-    outline: 2px solid rgba(203, 255, 220, 0.8);
-    outline-offset: 3px;
+  .work-dock__link {
+    border-radius: 999px;
+    background: #FFFFFF;
+    padding: 8px 16px;
+    color: #0a0a0a;
+    font-weight: 700;
+    transition: background 0.25s var(--ease-standard), transform 0.25s var(--ease-standard);
   }
 
-  @media (max-width: 767px) {
-    .project-showcase__shell {
-      width: min(100% - 1.25rem, 42rem);
-      padding: 1rem 0 3.5rem;
+  .work-dock__link:hover {
+    background: #4ade80;
+  }
+
+  .work-dock__link span {
+    transition: transform 0.25s var(--ease-standard);
+  }
+
+  .work-dock__link:hover span {
+    transform: translateX(3px);
+  }
+
+  @media (max-width: 560px) {
+    .work-dock {
+      gap: 10px;
+      padding-left: 14px;
+      font-size: 0.78rem;
     }
 
-    .showcase-intro {
-      width: 100%;
-      font-size: 0.96rem;
-      text-wrap: pretty;
+    /* on phones keep it short: hide the drag hint text, keep the arrows */
+    .work-dock__hint {
+      font-size: 0;
+      gap: 0;
+    }
+
+    .work-dock__hint .work-dock__arrows {
+      font-size: 1.05rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .work-dock__arrows i,
+    .work-dock__live {
+      animation: none;
     }
   }
 </style>
@@ -433,6 +459,7 @@ const tunnelCards = Array.from({ length: TUNNEL_COLS * TUNNEL_ROWS }, (_, i) => 
       const render = () => {
         const height = width * 0.625;
         const progress = revealProgress();
+        tunnel.classList.toggle('is-revealed', progress >= 0.85);
         for (const c of data) {
           const arrive = ease(Math.min(1, Math.max(0, (progress - c.delay) / 0.4)));
           if (arrive <= 0.001) {
