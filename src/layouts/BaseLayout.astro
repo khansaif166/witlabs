@@ -97,6 +97,65 @@ const breadcrumbItems = breadcrumbs
     </a>
 
     <script is:inline>
+      // Lead tracking: sends WhatsApp clicks, phone taps, email clicks and contact form sends to
+      // Google Analytics (GA4), with the page and the part of the page they came from.
+      // Each action is sent twice: as its own event (e.g. whatsapp_click) and as "generate_lead"
+      // with a "method", so one Key Event in GA4 counts every enquiry.
+      (() => {
+        const isLive = /(^|\.)witlabs\.in$/.test(location.hostname);
+        const send = (name, params) => {
+          if (!isLive && !window.__leadDebug) return; // don't count local testing
+          if (typeof window.gtag !== 'function') return;
+          window.gtag('event', name, params);
+          window.gtag('event', 'generate_lead', { ...params, method: params.method });
+        };
+
+        const whereOnPage = (el) => {
+          const tagged = el.closest('[data-lead-location]');
+          if (tagged) return tagged.getAttribute('data-lead-location');
+          if (el.closest('#site-header, #mobile-menu')) return 'header';
+          if (el.closest('footer')) return 'footer';
+          const section = el.closest('section[id], [aria-labelledby]');
+          if (section) return section.id || section.getAttribute('aria-labelledby');
+          return 'page';
+        };
+
+        const methodFor = (href) => {
+          if (/^https?:\/\/(wa\.me|api\.whatsapp\.com|chat\.whatsapp\.com)\//i.test(href)) return 'whatsapp';
+          if (/^tel:/i.test(href)) return 'phone';
+          if (/^mailto:/i.test(href)) return 'email';
+          return null;
+        };
+
+        document.addEventListener('click', (event) => {
+          const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+          if (!link) return;
+          const method = methodFor(link.getAttribute('href') || '');
+          if (!method) return;
+          send(`${method}_click`, {
+            method,
+            link_location: whereOnPage(link),
+            link_text: (link.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 80),
+            page_path: location.pathname,
+          });
+        }, { capture: true });
+
+        // Fires only after the browser has checked the required fields, so it counts real sends
+        document.addEventListener('submit', (event) => {
+          const form = event.target instanceof HTMLFormElement ? event.target : null;
+          if (!form || !form.hasAttribute('data-lead-form')) return;
+          const service = form.querySelector('[name="service_interested_in"]');
+          send('contact_form_submit', {
+            method: 'form',
+            form_name: form.getAttribute('data-lead-form'),
+            service_interested_in: service ? service.value : undefined,
+            page_path: location.pathname,
+          });
+        }, { capture: true });
+      })();
+    </script>
+
+    <script is:inline>
       (() => {
         const initReveals = () => {
           const reveals = document.querySelectorAll('.reveal, .reveal-scale');

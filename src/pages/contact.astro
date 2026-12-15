@@ -182,7 +182,7 @@ const contactPageSchema = {
           <p>Share a few details and we will reply with the best next step.</p>
         </div>
 
-          <form class="mt-6" action={formAction} method={formMethod} enctype={formEncoding}>
+          <form class="mt-6" action={formAction} method={formMethod} enctype={formEncoding} data-lead-form="contact">
             {isFormConfigured && <input type="hidden" name="access_key" value={web3FormsKey} />}
             <input type="hidden" name="subject" value="New Project Inquiry — WitLabs Website" />
             <input type="hidden" name="from_name" value="WitLabs Contact Form" />
